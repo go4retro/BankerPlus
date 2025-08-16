@@ -26,7 +26,7 @@ module BankerPlusDAT(
                     input [15:0]Address,
 						  //input [7:0]Data,
 						  //output [7:0]test,
-						  output [3:0]Bank 
+						  output [2:0]Bank 
     );
 
 reg [3:0]MemCfg;
@@ -61,16 +61,16 @@ begin
 	begin
 		if(Address[15])
 		begin
-			Bank_out = {0,MemCfg[2:0]};
+			Bank_out = MemCfg[2:0];
 		end
 		else
 		begin
-			Bank_out = (MemCfg[3] ? 0 : {0, MemCfg[2:0]});
+			Bank_out = (MemCfg[3] ? 0 : MemCfg[2:0]);
 	   end
 	end
    else  // VDG
 	begin
-		Bank_out = {0,VDGCfg};
+		Bank_out = VDGCfg;
 	end
 end
 
